@@ -29,11 +29,8 @@ jobs:
       with:
         elixir-version: '> 0' # [Required] Define the Elixir version
         otp-version: '> 0'    # [Required] Define the Erlang/OTP version
-    - name: Restore dependencies cache
-      uses: actions/cache@v5
-      with:
-        path: deps
-        key: ${{ runner.os }}-mix-${{ steps.setup-beam.outputs.elixir-version }}-${{ hashFiles('**/mix.lock') }}
+    - name: Unlock dependencies
+      run: mix deps.unlock --all
     - name: Install dependencies
       run: mix deps.get
     - name: Run tests
